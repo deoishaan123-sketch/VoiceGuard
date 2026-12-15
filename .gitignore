@@ -315,3 +315,7 @@ tests/manifests/asvspoof2019-la.json
 !models/speaker_verification/
 !models/speaker_verification/wespeaker_ecapa512_lm/
 !models/speaker_verification/wespeaker_ecapa512_lm/voxceleb_ECAPA512_LM.onnx
+
+# Allow Silero VAD model required for deployment
+!models/weights/
+!models/weights/silero_vad.jit
