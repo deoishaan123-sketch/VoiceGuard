@@ -319,3 +319,6 @@ tests/manifests/asvspoof2019-la.json
 # Allow Silero VAD model required for deployment
 !models/weights/
 !models/weights/silero_vad.jit
+
+# Allow approved AASIST-L checkpoint for deployment
+!models/weights/AASIST-L-B0.pth
