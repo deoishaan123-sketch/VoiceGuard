@@ -1,0 +1,31 @@
+﻿{
+  "version": "sih26104-speaker-v1.0.0",
+  "model_name": "WeSpeaker ECAPA-TDNN512-LM",
+  "artifact": "models/speaker_verification/wespeaker_ecapa512_lm/voxceleb_ECAPA512_LM.onnx",
+  "artifact_sha256": "D71B85D9B48058EF68004F04F1B78ACEBEFB9DFCF542E19B976A12A5AD1F10B0",
+  "embedding_dim": 192,
+  "sample_rate_hz": 16000,
+  "minimum_samples": 24000,
+  "feature": {
+    "type": "kaldi_fbank",
+    "num_mel_bins": 80,
+    "frame_length_ms": 25,
+    "frame_shift_ms": 10,
+    "window": "hamming",
+    "dither": 0.0,
+    "cmn": "per_utterance"
+  },
+  "threshold": 0.509819,
+  "threshold_status": "dev_calibrated_and_eval_validated",
+  "evaluation": {
+    "dev_trials": 7252,
+    "dev_eer_percent": 0.597964,
+    "eval_trials": 38697,
+    "eval_eer_percent": 0.576695,
+    "eval_fmr_percent_at_threshold": 0.246047,
+    "eval_fnmr_percent_at_threshold": 0.875233,
+    "eval_fmr_95ci_percent": [0.198038, 0.300057],
+    "eval_fnmr_95ci_percent": [0.651304, 1.154562]
+  },
+  "status": "standalone_candidate"
+}

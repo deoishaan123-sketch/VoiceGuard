@@ -1,0 +1,39 @@
+{
+  "policy_id": "SIH26104_B0_DEV_SCORE_BANDS",
+  "policy_version": "sih26104-b0-dev-v1.0.0",
+  "expected_model_sha256": "afd7146dbec5b89f96e7a473d646af2e247ced2a0b51af8606ddfc1a3b342845",
+  "score_name": "aasist_l_spoof_softmax",
+  "thresholds": {
+    "low_medium_boundary": 0.98019645,
+    "medium_high_boundary": 0.9957262
+  },
+  "actions": {
+    "low_risk": "ALLOW_CONTINUE",
+    "medium_risk": "WARN_STEP_UP",
+    "high_risk": "BLOCK_OR_REQUIRE_STRONG_VERIFICATION",
+    "insufficient_evidence": "REQUEST_NEW_SAMPLE",
+    "model_mismatch": "POLICY_MODEL_MISMATCH"
+  },
+  "threshold_selection": {
+    "method": "On production-path accepted DEV records only, lower boundary is the 95th percentile of bona-fide spoof_probability scores; upper boundary is the 10th percentile of spoof-labeled spoof_probability scores.",
+    "quantile_method": "NumPy linear interpolation (method='linear')",
+    "serving_comparisons": "score < low_medium_boundary => LOW_RISK; low_medium_boundary <= score < medium_high_boundary => MEDIUM_RISK; score >= medium_high_boundary => HIGH_RISK",
+    "descriptive_eer_threshold_used_for_serving": false,
+    "held_out_eval_used_for_selection": false
+  },
+  "dev_provenance": {
+    "dataset": "ASVspoof 2019 LA DEV CM",
+    "production_path_run_id": "production_path_dev_20260922T151810Z",
+    "accepted_score_file": "experiments/aasist_l_finetune/production_path_runs/production_path_dev_20260922T151810Z/utterance_results.jsonl",
+    "accepted_score_file_sha256": "d8f4b6945a48f7df0901d954c760a313f20323e2d2d72c87434932485ba84344",
+    "protocol_sha256": "2fedaebf1ba3ae1a9bb7d3ec916804ac237b4eee063a27fa92e6549f03d129c7",
+    "source_wrapper_sha256": "3d286968f17aaeedb9c89f6f8cafc07be1881dddb0f72153b704cf812e420985",
+    "deployed_artifact_sha256": "afd7146dbec5b89f96e7a473d646af2e247ced2a0b51af8606ddfc1a3b342845",
+    "accepted_records": 18928,
+    "accepted_bonafide": 1768,
+    "accepted_spoof": 17160,
+    "lower_boundary_value": "95th percentile of accepted bona-fide scores = 0.98019645",
+    "upper_boundary_value": "10th percentile of accepted spoof scores = 0.99572620"
+  },
+  "notice": "Project decision policy derived from B0 DEV evidence. It is not clinically, financially, identity, or security calibrated. AASIST-L softmax remains raw model evidence, not a calibrated fraud probability."
+}

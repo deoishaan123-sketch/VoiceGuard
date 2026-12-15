@@ -1,0 +1,89 @@
+{
+  "artifact_type": "dev_threshold_calibration",
+  "artifact_version": 1,
+  "status": "DEV-derived calibration candidate; not a production serving threshold",
+  "candidate_spoof_probability_threshold": 0.9868,
+  "candidate_notice": "0.9868 is DEV-derived only. It has not been approved, configured, or used as a production serving threshold.",
+  "provenance": {
+    "checkpoint": {
+      "path": "experiments/aasist_l_finetune/runs/run_20260921T185346Z/checkpoints/best_dev.pt",
+      "sha256": "3d286968f17aaeedb9c89f6f8cafc07be1881dddb0f72153b704cf812e420985"
+    },
+    "production_path_dev_run": {
+      "id": "production_path_dev_20260922T151810Z",
+      "path": "experiments/aasist_l_finetune/production_path_runs/production_path_dev_20260922T151810Z",
+      "metrics_path": "experiments/aasist_l_finetune/production_path_runs/production_path_dev_20260922T151810Z/metrics.json",
+      "metrics_sha256": "b00f55be7b116e92de81de6b5545cfe2a67ec801dacf000320fb1fd040398b59"
+    },
+    "production_path_config": {
+      "path": "experiments/aasist_l_finetune/production_path_eval_config.json",
+      "sha256": "923cf161656f8f4f25a707c76a499a2198b9d6fe216bab68803c381c74dfe2d1"
+    },
+    "dev_cm_protocol": {
+      "path": "datasets/asvspoof2019-la/original/LA/ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.dev.trl.txt",
+      "sha256": "2fedaebf1ba3ae1a9bb7d3ec916804ac237b4eee063a27fa92e6549f03d129c7"
+    },
+    "held_out_eval_used_for_threshold_selection": false,
+    "held_out_eval_notice": "Held-out ASVspoof 2019 LA eval was not used for threshold selection."
+  },
+  "production_path_policy": {
+    "id": "T1.5",
+    "short_construction": "deterministic_tiling",
+    "canonical_sample_rate_hz": 16000,
+    "minimum_voiced_samples": 24000,
+    "minimum_voiced_duration_seconds": 1.5,
+    "window_samples": 64600,
+    "max_inference_windows": 3,
+    "min_window_hop_samples": 16000,
+    "notice": "This records the existing production-path policy; it does not modify VAD, quality gating, model scoring, or window aggregation."
+  },
+  "dev_coverage": {
+    "accepted": 18928,
+    "total": 24844,
+    "coverage_percent": 76.187409
+  },
+  "speaker_disjoint_folds": [
+    {
+      "fold": 1,
+      "speakers": ["LA_0069", "LA_0070", "LA_0099", "LA_0100"],
+      "selected_training_folds_threshold": 0.983
+    },
+    {
+      "fold": 2,
+      "speakers": ["LA_0071", "LA_0072", "LA_0101", "LA_0102"],
+      "selected_training_folds_threshold": 0.987
+    },
+    {
+      "fold": 3,
+      "speakers": ["LA_0073", "LA_0074", "LA_0103", "LA_0104"],
+      "selected_training_folds_threshold": 0.989
+    },
+    {
+      "fold": 4,
+      "speakers": ["LA_0075", "LA_0076", "LA_0105", "LA_0106"],
+      "selected_training_folds_threshold": 0.99
+    },
+    {
+      "fold": 5,
+      "speakers": ["LA_0077", "LA_0078", "LA_0107", "LA_0108"],
+      "selected_training_folds_threshold": 0.985
+    }
+  ],
+  "threshold_selection": {
+    "rule": "For each held-out speaker fold, choose on the four training folds the threshold minimizing absolute FPR-FNR difference; higher threshold wins ties.",
+    "selected_thresholds": [0.983, 0.987, 0.989, 0.99, 0.985],
+    "mean": 0.9868,
+    "sample_standard_deviation": 0.002864,
+    "min": 0.983,
+    "max": 0.99
+  },
+  "out_of_fold": {
+    "population": "Production-path accepted DEV utterances only, scored once in their held-out speaker fold.",
+    "bonafide": 1768,
+    "spoof": 17160,
+    "false_positives": 76,
+    "false_negatives": 729,
+    "false_positive_rate_percent": 4.299,
+    "false_negative_rate_percent": 4.248
+  }
+}

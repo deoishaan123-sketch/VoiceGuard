@@ -1,0 +1,32 @@
+VOICEGUARD / SIH26104 — BACKEND RELEASE
+
+TESTS
+94 passed
+
+MODEL
+AASIST-L / B0
+SHA256: afd7146dbec5b89f96e7a473d646af2e247ced2a0b51af8606ddfc1a3b342845
+Manifest SHA256: 20cabd8d0e2a1fc7f2e5ce550522d488ee84d1b30a83e31a50163e0480223ef4
+
+RISK
+Policy: sih26104-b0-dev-v1.0.0
+Minimum voiced audio: 24000 samples
+
+SECURITY
+API-key authentication
+Per-client fixed-window rate limiting
+WebSocket authentication
+Chunk ordering / replay protection
+Backpressure protection
+Verification callback authentication
+Privacy-safe audit logging
+
+VERIFICATION
+SQLite persistence
+Step-up verification workflow
+ALLOW / STEP-UP / BLOCK decisions
+
+LIVE
+Real-time B0 provider integration
+Up to 3 analysis windows
+LOW / MEDIUM / HIGH risk states

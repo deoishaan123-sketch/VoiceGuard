@@ -1,0 +1,103 @@
+﻿{
+    "manifest_version":  "0.1.0",
+    "last_verified_at":  "2026-09-18T11:31:36.5151121Z",
+    "verification_state":  "LOCAL_ARTIFACTS_VERIFIED",
+    "artifacts":  [
+                      {
+                          "id":  "aasist_source",
+                          "path":  "aasist-source",
+                          "source":  "https://github.com/clovaai/aasist",
+                          "license":  "MIT",
+                          "git_commit":  "a04c9863f63d44471dde8a6abcb3b082b07cd1d1"
+                      },
+                      {
+                          "id":  "aasist_l_checkpoint",
+                          "path":  "weights/AASIST-L-B0.pth",
+                          "source":  "VoxGuard B0 export provenance: experiments/aasist_l_finetune/export/b0_production_state_dict_provenance.json",
+                          "license":  "MIT",
+                          "sha256":  "afd7146dbec5b89f96e7a473d646af2e247ced2a0b51af8606ddfc1a3b342845"
+                      },
+                      {
+                          "id":  "silero_vad_jit",
+                          "path":  "weights/silero_vad.jit",
+                          "source":  "https://github.com/snakers4/silero-vad/tree/v5.1/src/silero_vad/data",
+                          "license":  "MIT",
+                          "sha256":  "85c48e1f0ecb604e5d2a268f3ccfb912d4f7e935acdc86af5a3fc5b0aea7b29a",
+                          "source_commit":  "84768cefdf5a3852400e9d8237f7315d14b64a08"
+                      },
+                      {
+                          "id":  "replay_beamformer_2ch_v1",
+                          "path":  "weights/replay_beamformer_2ch_v1.pt",
+                          "source":  "VoxGuard local replay-beamformer export from ReMASC training run beamformer_2ch_screen_v1",
+                          "sha256":  "A81C4733D5727A3FBF5F8AF5279CD9B8F61DCFA3284480FF0F6997B35E88E398"
+                      }
+                  ],
+    "models":  {
+                   "aasist_l":  {
+                                    "id":  "clovaai/aasist:AASIST-L",
+                                    "version":  "sih26104/b0@afd7146dbec5b89f96e7a473d646af2e247ced2a0b51af8606ddfc1a3b342845",
+                                    "license":  "MIT",
+                                    "input_contract":  "float32 mono PCM at 16 kHz; each inference window is 64,600 samples",
+                                    "max_windows":  3,
+                                    "architecture":  {
+                                                         "first_conv":  128,
+                                                         "filts":  [
+                                                                       70,
+                                                                       [
+                                                                           1,
+                                                                           32
+                                                                       ],
+                                                                       [
+                                                                           32,
+                                                                           32
+                                                                       ],
+                                                                       [
+                                                                           32,
+                                                                           24
+                                                                       ],
+                                                                       [
+                                                                           24,
+                                                                           24
+                                                                       ]
+                                                                   ],
+                                                         "gat_dims":  [
+                                                                          24,
+                                                                          32
+                                                                      ],
+                                                         "pool_ratios":  [
+                                                                             0.4,
+                                                                             0.5,
+                                                                             0.7,
+                                                                             0.5
+                                                                         ],
+                                                         "temperatures":  [
+                                                                              2.0,
+                                                                              2.0,
+                                                                              100.0,
+                                                                              100.0
+                                                                          ]
+                                                     },
+                                    "score_semantics":  "AASIST ASVspoof labels map class 0 to spoof and class 1 to bonafide. Values are uncalibrated presentation evidence."
+                                },
+                   "silero_vad":  {
+                                      "version":  "snakers4/silero-vad@84768cefdf5a3852400e9d8237f7315d14b64a08",
+                                      "license":  "MIT",
+                                      "input_contract":  "float32 mono PCM at 16 kHz"
+                                  },
+                   "replay_beamformer_2ch_v1":  {
+                                                    "version":  "sih26104/replay-beamformer@A81C4733D5727A3FBF5F8AF5279CD9B8F61DCFA3284480FF0F6997B35E88E398",
+                                                    "input_contract":  "float32 2-channel PCM at 44.1 kHz; 1.0-second windows",
+                                                    "architecture":  {
+                                                                         "input_channels":  2,
+                                                                         "n_fft":  2048,
+                                                                         "hop_length":  1024,
+                                                                         "sample_rate":  44100,
+                                                                         "hidden_dim":  64
+                                                                     },
+                                                    "training_data":  "ReMASC Core, all devices, genuine vs replay",
+                                                    "evaluation_data":  "ReMASC Full Eval, all devices",
+                                                    "development_eer":  0.058782690421706418,
+                                                    "held_out_eval_eer":  0.155
+                                                }
+               }
+}

@@ -1,0 +1,39 @@
+{
+  "experiment_name": "voxguard_aasist_l_production_path_t1p5_frozen_eval",
+  "checkpoint": {
+    "path": "runs/run_20260921T185346Z/checkpoints/best_dev.pt",
+    "expected_sha256": "3d286968f17aaeedb9c89f6f8cafc07be1881dddb0f72153b704cf812e420985"
+  },
+  "calibration": {
+    "artifact_path": "calibration/dev_t1p5_calibration.json",
+    "expected_sha256": "dbe97c7c778b79bbe84b6204de81d5cdae9f2277bd58ab5816b581384dfab9c1",
+    "frozen_spoof_probability_threshold": 0.986800
+  },
+  "dataset": {
+    "root": "../../datasets/asvspoof2019-la/original/LA",
+    "dev": {
+      "audio_dir": "ASVspoof2019_LA_dev/flac",
+      "protocol": "ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.dev.trl.txt"
+    },
+    "eval": {
+      "audio_dir": "ASVspoof2019_LA_eval/flac",
+      "protocol": "ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.eval.trl.txt"
+    }
+  },
+  "production_contract": {
+    "canonical_sample_rate": 16000,
+    "max_source_duration_seconds": 45.0,
+    "max_inference_windows": 3,
+    "min_window_hop_samples": 16000,
+    "window_samples": 64600,
+    "vad": "SileroVAD production defaults",
+    "quality_gate": "AudioAnalysisService production logic"
+  },
+  "smoke_test": {
+    "split": "dev",
+    "utterance_id": "LA_D_2496514"
+  },
+  "output": {
+    "root": "production_path_runs"
+  }
+}

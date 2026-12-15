@@ -1,0 +1,27 @@
+=== VOICEGUARD SIH26104 BACKEND RELEASE SNAPSHOT ===
+Generated: 2026-09-26T13:18:51.8563074+05:30
+
+=== TESTS ===
+Full suite: 94 passed
+
+=== MODEL ===
+b0_production_state_dict.pth SHA256: AFD7146DBEC5B89F96E7A473D646AF2E247CED2A0B51AF8606DDFC1A3B342845
+MODEL_MANIFEST.json SHA256: 20CABD8D0E2A1FC7F2E5CE550522D488EE84D1B30A83E31A50163E0480223EF4
+
+=== RISK POLICY ===
+sih26104_b0_risk_policy_v1.json SHA256: 2F73AD0846DA2D6DD7DD0FB25DFFEBB3B65DC5B884897A96C60F1ED63FDC340A
+
+=== BACKEND RELEASE FILES ===
+app/api/routes/live.py
+app/api/routes/verifications.py
+app/schemas/live.py
+app/schemas/verification.py
+app/security.py
+app/services/live.py
+app/services/live_b0.py
+app/services/verification.py
+app/services/verification_sqlite.py
+tests/test_live.py
+tests/test_verifications.py
+config/sih26104_b0_risk_policy_v1.json
+DECISION_POLICY.md

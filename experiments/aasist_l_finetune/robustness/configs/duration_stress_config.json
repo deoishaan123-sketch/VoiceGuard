@@ -1,0 +1,23 @@
+{
+  "frozen_checkpoint_sha256": "3d286968f17aaeedb9c89f6f8cafc07be1881dddb0f72153b704cf812e420985",
+  "seed": 20260923,
+  "source": {
+    "dataset_name": "ASVspoof2019 LA",
+    "split": "dev",
+    "root": "../../../../datasets/asvspoof2019-la/original/LA",
+    "dev_protocol": "ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.dev.trl.txt",
+    "dev_audio_directory": "ASVspoof2019_LA_dev/flac"
+  },
+  "selection": {
+    "bonafide_count": 102,
+    "spoof_per_attack_family": 17,
+    "attack_families": ["A01", "A02", "A03", "A04", "A05", "A06"],
+    "strategy": "fixed-hash speaker round robin with 3.0-second source eligibility"
+  },
+  "durations_seconds": [1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0],
+  "energy_frame_samples": 320,
+  "output": {
+    "generated_audio_root": "../generated_audio/duration_stress",
+    "manifest": "../manifests/duration_stress.jsonl"
+  }
+}

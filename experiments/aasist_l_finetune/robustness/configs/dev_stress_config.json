@@ -1,0 +1,37 @@
+{
+  "seed": 20260923,
+  "source": {
+    "dataset_name": "ASVspoof2019 LA",
+    "split": "dev",
+    "root": "../../../../datasets/asvspoof2019-la/original/LA",
+    "dev_protocol": "ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.dev.trl.txt",
+    "dev_audio_directory": "ASVspoof2019_LA_dev/flac"
+  },
+  "selection": {
+    "bonafide_count": 6,
+    "attack_families": ["A01", "A02", "A03", "A04", "A05", "A06"],
+    "strategy": "seeded speaker rotation; six distinct bonafide speakers and one DEV spoof sample per available attack family"
+  },
+  "noise": {
+    "snr_db": [20.0, 10.0],
+    "generator": "numpy.default_rng PCG64",
+    "peak_limit": 0.99
+  },
+  "codec": {
+    "enabled": true,
+    "transform_id": "wav_mulaw",
+    "format": "WAV",
+    "subtype": "ULAW",
+    "extension": "wav",
+    "capability": "local SoundFile/libsndfile only; no download"
+  },
+  "short": {
+    "durations_seconds": [1.0, 1.5, 2.0],
+    "energy_frame_samples": 320,
+    "strategy": "highest-energy contiguous window as a deterministic voiced-content proxy; no VAD/model invocation"
+  },
+  "output": {
+    "generated_audio_root": "../generated_audio",
+    "manifest_root": "../manifests"
+  }
+}

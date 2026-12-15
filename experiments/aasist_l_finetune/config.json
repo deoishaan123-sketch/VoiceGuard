@@ -1,0 +1,59 @@
+{
+  "experiment_name": "voxguard_aasist_l_finetune",
+  "starting_model": {
+    "identity": "official clovaai/aasist:AASIST-L",
+    "path": "../../models/weights/AASIST-L.pth",
+    "sha256": "814331d088032bb4c3fa61cc014789eadeed464209dd094ab3a2dd6ffbdce27a"
+  },
+  "dataset": {
+    "root": "../../datasets/asvspoof2019-la/original/LA",
+    "train": {
+      "audio_dir": "ASVspoof2019_LA_train/flac",
+      "protocol": "ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.train.trn.txt",
+      "expected_samples": 25380
+    },
+    "dev": {
+      "audio_dir": "ASVspoof2019_LA_dev/flac",
+      "protocol": "ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.dev.trl.txt",
+      "expected_samples": 24844
+    },
+    "eval": {
+      "audio_dir": "ASVspoof2019_LA_eval/flac",
+      "protocol": "ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.eval.trl.txt",
+      "expected_samples": 71237,
+      "use_during_training": false
+    }
+  },
+  "output": {
+    "root": "runs"
+  },
+  "training": {
+    "batch_size": 8,
+    "num_epochs": 10,
+    "seed": 1234,
+    "loss": "weighted_cross_entropy_[0.1,0.9]",
+    "freq_aug": false,
+    "optimizer": {
+      "name": "adam",
+      "base_lr": 1e-05,
+      "betas": [0.9, 0.999],
+      "weight_decay": 0.0001,
+      "amsgrad": false
+    },
+    "scheduler": {
+      "name": "cosine",
+      "lr_min": 1e-06
+    },
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false
+  },
+  "model_config": {
+    "architecture": "AASIST",
+    "nb_samp": 64600,
+    "first_conv": 128,
+    "filts": [70, [1, 32], [32, 32], [32, 24], [24, 24]],
+    "gat_dims": [24, 32],
+    "pool_ratios": [0.4, 0.5, 0.7, 0.5],
+    "temperatures": [2.0, 2.0, 100.0, 100.0]
+  }
+}

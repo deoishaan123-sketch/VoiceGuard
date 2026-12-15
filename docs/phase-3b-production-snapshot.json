@@ -1,0 +1,58 @@
+{
+  "snapshot_type": "Phase 3B production reproducibility snapshot",
+  "captured_at": "2026-09-20T08:52:30.4200253+05:30",
+  "git": {
+    "commit": "896fa837fd0ac578bda6b3508d59ebc60951acec",
+    "worktree_state": "dirty; this snapshot records the actual local files by SHA-256"
+  },
+  "model_artifacts": {
+    "aasist_source_commit": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+    "aasist_l_checkpoint": {
+      "path": "models/weights/AASIST-L.pth",
+      "sha256": "814331d088032bb4c3fa61cc014789eadeed464209dd094ab3a2dd6ffbdce27a",
+      "bytes": 426428
+    },
+    "silero_vad_jit": {
+      "path": "models/weights/silero_vad.jit",
+      "sha256": "85c48e1f0ecb604e5d2a268f3ccfb912d4f7e935acdc86af5a3fc5b0aea7b29a",
+      "bytes": 2269612
+    },
+    "model_configuration": {
+      "path": "models/MODEL_MANIFEST.json",
+      "sha256": "3d564df32330da9874944a21700e3d48fa867e9a927501ffe511b10517e7285b"
+    }
+  },
+  "production_configuration_sha256": {
+    "preprocessing": {
+      "ml-service/app/services/audio_normalize.py": "7979f2b9f650b2fae77daa2d4e0b28b1be8313f43c47300046db14f14b7cfb00"
+    },
+    "vad": {
+      "ml-service/app/inference/vad.py": "fa1f6c3278b2983f768f0949d5f8b5dafd773da289ee6ebb66a3c938d6452829"
+    },
+    "risk_policy_and_thresholds": {
+      "ml-service/app/services/risk_policy.py": "48bd1094ec56660096f9495a6c51e0543f42d3fbf4c67bed6950de010ca1cc84"
+    },
+    "inference_and_api": {
+      "ml-service/app/inference/antispoof.py": "05a4a77e80efc3c16417426533298ab5732e84e8c9a1218e3469852d490ee1a3",
+      "ml-service/app/inference/runtime.py": "58c46b248adf1ea57a7e70dd5ce0a18e6a4b5c1026b433590c9f946c335d4f6b",
+      "ml-service/app/api/routes/analyse.py": "aeaaf23c9f927604b0987c41386e9e747407bd647817832c33bb20dc4eca0670",
+      "ml-service/app/settings.py": "4f4f17d47beda732fcf03c92b40b59b9ee3e4796c563d6ebc9e25c79c90ec1b3"
+    }
+  },
+  "environment": {
+    "python": "3.12.10",
+    "packages": {
+      "fastapi": "0.116.2",
+      "numpy": "2.5.3",
+      "pydantic": "2.13.5",
+      "ruff": "0.16.8",
+      "pytest": "8.4.2",
+      "silero-vad": "5.1.2",
+      "soundfile": "0.13.1",
+      "torch": "2.7.1+cu128",
+      "torchaudio": "2.7.1+cu128",
+      "uvicorn": "0.31.1"
+    }
+  },
+  "scope": "Snapshot only. No AASIST-L weights, preprocessing, VAD, thresholds, calibration, inference behavior, API, or frontend files were changed to create it."
+}

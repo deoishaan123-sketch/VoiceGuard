@@ -1,0 +1,52 @@
+{
+  "experiment_version": "short-voiced-audio-policy-c1",
+  "random_seed": 1234,
+  "checkpoint": {
+    "path": "runs/run_20260921T185346Z/checkpoints/best_dev.pt",
+    "sha256": "3d286968f17aaeedb9c89f6f8cafc07be1881dddb0f72153b704cf812e420985"
+  },
+  "dataset": {
+    "root": "../../datasets/asvspoof2019-la/original/LA",
+    "dev": {
+      "audio_dir": "ASVspoof2019_LA_dev/flac",
+      "protocol": "ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.dev.trl.txt",
+      "expected_records": 24844,
+      "expected_class_counts": {
+        "bonafide": 2548,
+        "spoof": 22296
+      }
+    }
+  },
+  "production_contract": {
+    "canonical_sample_rate": 16000,
+    "max_source_duration_seconds": 45.0,
+    "max_inference_windows": 3,
+    "min_window_hop_samples": 16000,
+    "window_samples": 64600
+  },
+  "policies": [
+    {"id": "N4", "minimum_voiced_samples": 64600, "minimum_voiced_duration_seconds": 4.0375, "short_construction": "native_only"},
+    {"id": "T1", "minimum_voiced_samples": 16000, "minimum_voiced_duration_seconds": 1.0, "short_construction": "deterministic_tiling"},
+    {"id": "Z1", "minimum_voiced_samples": 16000, "minimum_voiced_duration_seconds": 1.0, "short_construction": "right_zero_padding"},
+    {"id": "T1.5", "minimum_voiced_samples": 24000, "minimum_voiced_duration_seconds": 1.5, "short_construction": "deterministic_tiling"},
+    {"id": "Z1.5", "minimum_voiced_samples": 24000, "minimum_voiced_duration_seconds": 1.5, "short_construction": "right_zero_padding"},
+    {"id": "T2", "minimum_voiced_samples": 32000, "minimum_voiced_duration_seconds": 2.0, "short_construction": "deterministic_tiling"},
+    {"id": "Z2", "minimum_voiced_samples": 32000, "minimum_voiced_duration_seconds": 2.0, "short_construction": "right_zero_padding"},
+    {"id": "T3", "minimum_voiced_samples": 48000, "minimum_voiced_duration_seconds": 3.0, "short_construction": "deterministic_tiling"},
+    {"id": "Z3", "minimum_voiced_samples": 48000, "minimum_voiced_duration_seconds": 3.0, "short_construction": "right_zero_padding"}
+  ],
+  "folds": {
+    "expected_shared_speakers": ["LA_0069", "LA_0070", "LA_0071", "LA_0072", "LA_0073", "LA_0074", "LA_0075", "LA_0076", "LA_0077", "LA_0078"],
+    "expected_bonafide_only_speakers": ["LA_0099", "LA_0100", "LA_0101", "LA_0102", "LA_0103", "LA_0104", "LA_0105", "LA_0106", "LA_0107", "LA_0108"],
+    "definitions": [
+      {"id": "fold_1", "speakers": ["LA_0069", "LA_0070", "LA_0099", "LA_0100"]},
+      {"id": "fold_2", "speakers": ["LA_0071", "LA_0072", "LA_0101", "LA_0102"]},
+      {"id": "fold_3", "speakers": ["LA_0073", "LA_0074", "LA_0103", "LA_0104"]},
+      {"id": "fold_4", "speakers": ["LA_0075", "LA_0076", "LA_0105", "LA_0106"]},
+      {"id": "fold_5", "speakers": ["LA_0077", "LA_0078", "LA_0107", "LA_0108"]}
+    ]
+  },
+  "output": {
+    "root": "short_voiced_audio_policy_runs"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "experiment_name": "voxguard_aasist_l_production_path_compatibility",
+  "dataset": {
+    "root": "../../datasets/asvspoof2019-la/original/LA",
+    "dev": {
+      "audio_dir": "ASVspoof2019_LA_dev/flac",
+      "protocol": "ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.dev.trl.txt"
+    },
+    "eval": {
+      "audio_dir": "ASVspoof2019_LA_eval/flac",
+      "protocol": "ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.eval.trl.txt"
+    }
+  },
+  "production_contract": {
+    "canonical_sample_rate": 16000,
+    "max_source_duration_seconds": 45.0,
+    "max_inference_windows": 3,
+    "min_window_hop_samples": 16000,
+    "window_samples": 64600,
+    "vad": "SileroVAD production defaults",
+    "quality_gate": "AudioAnalysisService production logic"
+  },
+  "smoke_test": {
+    "split": "dev",
+    "utterance_id": "LA_D_2496514"
+  },
+  "output": {
+    "root": "production_path_runs"
+  }
+}

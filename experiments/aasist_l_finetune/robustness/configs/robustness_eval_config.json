@@ -1,0 +1,14 @@
+{
+  "schema_version": "voxguard-robustness-v1",
+  "frozen_checkpoint": {
+    "path": "../../runs/run_20260921T185346Z/checkpoints/best_dev.pt",
+    "sha256": "3d286968f17aaeedb9c89f6f8cafc07be1881dddb0f72153b704cf812e420985"
+  },
+  "frozen_spoof_threshold": null,
+  "sampling": {
+    "mode": "none"
+  },
+  "output": {
+    "root": "../runs"
+  }
+}

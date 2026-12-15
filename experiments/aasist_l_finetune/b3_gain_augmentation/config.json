@@ -1,0 +1,12 @@
+{
+  "experiment": "B3_gain_augmentation",
+  "description": "Isolated training-only waveform gain augmentation.",
+  "seed": 1234,
+  "sample_rate": 16000,
+  "num_samples": 64600,
+  "min_gain": 0.5,
+  "max_gain": 1.5,
+  "training_only": true,
+  "production_inference_changed": false,
+  "checkpoint_changed": false
+}

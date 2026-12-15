@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VoxGuard evaluation manifest",
+  "type": "object",
+  "required": ["manifest_version", "items"],
+  "properties": {
+    "manifest_version": { "const": "1.0" },
+    "dataset_root": { "type": "string", "minLength": 1 },
+    "provenance": { "type": "object" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "path", "sha256", "label", "category", "split", "source", "license_or_consent"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+          "label": { "enum": ["bonafide", "spoof"] },
+          "category": { "enum": ["genuine", "synthetic", "replay", "noisy", "compressed", "short"] },
+          "split": { "enum": ["development", "dev", "calibration", "held_out", "eval"] },
+          "source": { "type": "string", "minLength": 1 },
+          "license_or_consent": { "type": "string", "minLength": 1 },
+          "speaker_id": { "type": "string" },
+          "attack_id": { "type": "string" },
+          "attack_type": { "type": "string" },
+          "dataset": { "type": "string" },
+          "condition": { "type": "string" },
+          "official_split": { "type": "string" },
+          "protocol_file": { "type": "string" },
+          "device": { "type": "string" },
+          "codec": { "type": "string" },
+          "sample_rate_hz": { "type": "integer", "minimum": 1 },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

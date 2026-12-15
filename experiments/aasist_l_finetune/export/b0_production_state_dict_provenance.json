@@ -1,0 +1,28 @@
+{
+  "artifact_id": "sih26104_b0_production_state_dict",
+  "format": "plain torch state_dict; tensor entries only",
+  "source_wrapper_path": "experiments/aasist_l_finetune/runs/run_20260921T185346Z/checkpoints/best_dev.pt",
+  "source_wrapper_sha256": "3d286968f17aaeedb9c89f6f8cafc07be1881dddb0f72153b704cf812e420985",
+  "extracted_key": "model_state_dict",
+  "exported_artifact_path": "experiments/aasist_l_finetune/export/b0_production_state_dict.pth",
+  "exported_artifact_sha256": "afd7146dbec5b89f96e7a473d646af2e247ced2a0b51af8606ddfc1a3b342845",
+  "tensor_count": 229,
+  "key_order_preserved": true,
+  "shapes_and_dtypes_preserved": true,
+  "tensor_bytes_identical": true,
+  "maximum_absolute_tensor_difference": 0.0,
+  "strict_production_architecture_load": {
+    "result": "PASS",
+    "device": "cpu",
+    "missing_keys": [],
+    "unexpected_keys": []
+  },
+  "existing_production_adapter_load": {
+    "result": "PASS",
+    "device": "cpu",
+    "registry_sha256_verified": "afd7146dbec5b89f96e7a473d646af2e247ced2a0b51af8606ddfc1a3b342845"
+  },
+  "verified_at_utc": "2026-09-25T17:23:11.346655+00:00",
+  "registry_manifest_modified": false,
+  "production_model_files_modified": false
+}

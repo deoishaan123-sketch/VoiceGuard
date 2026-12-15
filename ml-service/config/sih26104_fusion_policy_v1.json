@@ -1,0 +1,28 @@
+﻿{
+  "policy_id": "SIH26104_FUSION_DEV_EVIDENCE",
+  "policy_version": "sih26104-fusion-dev-v0.1.0",
+  "replay": {
+    "threshold": 0.8291138410568237,
+    "threshold_name": "core_dev_eer_threshold",
+    "threshold_selection": "Core-dev EER threshold from beamformer_2ch_screen_v1 calibration",
+    "held_out_eval_used_for_selection": false,
+    "descriptive_only": false
+  },
+  "speaker": {
+    "mismatch_action": "STEP_UP_REQUIRED",
+    "threshold_source": "existing ECAPA speaker_verification_threshold"
+  },
+  "rules": {
+    "existing_b0_decisions_are_monotonic": true,
+    "replay_or_speaker_mismatch_can_raise_allow_to_step_up": true,
+    "replay_alone_can_block": false,
+    "speaker_mismatch_can_block": false
+  },
+  "provenance": {
+    "replay_model": "sih26104/replay-beamformer:2ch",
+    "replay_model_sha256": "A81C4733D5727A3FBF5F8AF5279CD9B8F61DCFA3284480FF0F6997B35E88E398",
+    "replay_training_run": "beamformer_2ch_screen_v1",
+    "replay_training_dataset": "ReMASC"
+  },
+  "notice": "Outer fusion policy over independent evidence. It is not a calibrated fraud probability and does not replace the frozen B0 risk policy."
+}
