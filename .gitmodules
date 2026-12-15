@@ -1,0 +1,3 @@
+[submodule "models/aasist-source"]
+	path = models/aasist-source
+	url = https://github.com/clovaai/aasist.git
