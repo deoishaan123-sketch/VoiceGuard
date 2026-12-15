@@ -2,9 +2,10 @@ import ipaddress
 import re
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 from urllib.parse import urlsplit
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -97,6 +98,7 @@ class Settings(BaseSettings):
     auth_session_ttl_seconds: int = Field(default=86_400, ge=60, le=2_592_000)
     auth_cookie_name: str = "voxguard_session"
     auth_cookie_secure: bool = True
+    auth_cookie_samesite: Literal["lax", "strict", "none"] = "lax"
     guest_cookie_name: str = "voxguard_guest"
     guest_cookie_max_age_seconds: int = Field(default=31_536_000, ge=86_400, le=2_592_000_000)
     monthly_voice_check_limit_free: int = Field(default=10, ge=1, le=100000)
@@ -153,6 +155,12 @@ class Settings(BaseSettings):
     _validate_origins = field_validator("frontend_allowed_origins")(
         _validate_frontend_allowed_origins
     )
+
+    @model_validator(mode="after")
+    def validate_cross_site_cookie_security(self) -> "Settings":
+        if self.auth_cookie_samesite == "none" and not self.auth_cookie_secure:
+            raise ValueError("VOXGUARD_AUTH_COOKIE_SAMESITE=none requires VOXGUARD_AUTH_COOKIE_SECURE=true.")
+        return self
 
     @property
     def min_voiced_duration_seconds(self) -> float:

@@ -43,7 +43,7 @@ def _set_session_cookie(response: Response, settings: Settings, token: str) -> N
         max_age=settings.auth_session_ttl_seconds,
         httponly=True,
         secure=settings.auth_cookie_secure,
-        samesite="lax",
+        samesite=settings.auth_cookie_samesite,
         path="/",
     )
 
@@ -53,7 +53,7 @@ def _clear_session_cookie(response: Response, settings: Settings) -> None:
         key=settings.auth_cookie_name,
         httponly=True,
         secure=settings.auth_cookie_secure,
-        samesite="lax",
+        samesite=settings.auth_cookie_samesite,
         path="/",
     )
 

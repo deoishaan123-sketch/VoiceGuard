@@ -1,0 +1,24 @@
+# Exclude the original root Git metadata, but preserve models/aasist-source/.git
+/.git
+
+# Python environments and caches
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/*.py[cod]
+
+# Frontend build dependencies and output
+web/node_modules/
+web/dist/
+
+# Local databases
+ml-service/data/*.sqlite*
+ml-service/data/*.db
+
+# Large dataset manifest not required for inference
+tests/manifests/asvspoof2019-la.json
+
+# Generated experiment outputs
+experiments/
+review-diff.txt

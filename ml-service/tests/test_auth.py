@@ -108,6 +108,30 @@ def test_secure_cookie_mode_sets_secure_attribute(tmp_path: Path) -> None:
     assert "Secure" in response.headers["set-cookie"]
 
 
+def test_cross_site_session_cookie_uses_none_and_secure_attributes(tmp_path: Path) -> None:
+    client, _, settings = make_client(tmp_path)
+    settings.auth_cookie_secure = True
+    settings.auth_cookie_samesite = "none"
+    with client:
+        response = client.post("/api/v1/auth/register", json=credentials(), headers=auth_headers())
+        logout = client.post(
+            "/api/v1/auth/logout",
+            headers={
+                **auth_headers(),
+                "Cookie": f"{settings.auth_cookie_name}={response.cookies[settings.auth_cookie_name]}",
+            },
+        )
+
+    assert response.status_code == 201
+    cookie = response.headers["set-cookie"]
+    assert "SameSite=none" in cookie
+    assert "Secure" in cookie
+    assert logout.status_code == 204
+    cleared_cookie = logout.headers["set-cookie"]
+    assert "SameSite=none" in cleared_cookie
+    assert "Secure" in cleared_cookie
+
+
 def test_registration_rolls_back_when_initial_session_creation_fails(tmp_path: Path, monkeypatch) -> None:
     store = AccountStore(tmp_path / "accounts.sqlite3", 3600)
 

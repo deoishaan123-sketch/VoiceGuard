@@ -81,7 +81,7 @@ def _set_guest_cookie(response: Response, settings: Settings, token: str) -> Non
         max_age=settings.guest_cookie_max_age_seconds,
         httponly=True,
         secure=settings.auth_cookie_secure,
-        samesite="lax",
+        samesite=settings.auth_cookie_samesite,
         path="/",
     )
 

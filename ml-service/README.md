@@ -31,6 +31,25 @@ cd .\demo\audio; python .\generate_test_audio.py
 curl.exe -X POST http://127.0.0.1:8000/api/v1/analyze -F "file=@synthetic-demo.wav;type=audio/wav"
 ```
 
+## Separate frontend deployment
+
+The Vite frontend reads `VITE_API_BASE_URL` at build time. Set it in the frontend deployment to the HTTPS origin of this service, with no trailing API path required (for example, the value must resolve `/api/v1/health` correctly). Do not leave it blank in a separate-host production deployment.
+
+Configure the backend with exact, comma-separated browser origins; wildcards are rejected. For the deployed Vercel frontend, set:
+
+```text
+VOXGUARD_FRONTEND_ALLOWED_ORIGINS=https://voice-guard-gilt.vercel.app
+```
+
+If the backend is hosted on a different site from that Vercel origin—as is normally the case for a separately hosted service—browsers require cross-site cookies to use `SameSite=None; Secure`. Set:
+
+```text
+VOXGUARD_AUTH_COOKIE_SAMESITE=none
+VOXGUARD_AUTH_COOKIE_SECURE=true
+```
+
+Both session and guest cookies stay `HttpOnly`. If the eventual backend is on the same site (for example, a sibling subdomain under the same registrable domain), `lax` remains appropriate. For local HTTP development, retain the default local allowed origins and use `VOXGUARD_AUTH_COOKIE_SECURE=false`; do not set `AUTH_COOKIE_SAMESITE=none` without HTTPS.
+
 ## API
 
 `POST /api/v1/analyze` accepts multipart form field `file`. Supported extensions are WAV, FLAC, OGG, WebM, MP3, M4A, and AAC. The service validates MIME/extension, limits uploads to 16 MiB and decoded duration to 45 seconds, then removes temporary source/normalized files. It accepts optional `X-Request-ID` and `X-Session-ID`; otherwise opaque UUIDs are created.

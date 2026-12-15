@@ -99,6 +99,25 @@ def test_cors_preflight_allows_local_prototype_origins(origin: str) -> None:
     assert "x-voxguard-api-key" in allowed_headers
 
 
+def test_cors_preflight_allows_speaker_deletion(tmp_path) -> None:
+    settings = Settings(
+        account_database_path=tmp_path / "accounts.sqlite3",
+        verification_database_path=tmp_path / "verifications.sqlite3",
+        speaker_profile_database_path=tmp_path / "speaker-profiles.sqlite3",
+    )
+    with TestClient(create_app(settings, FakeRuntime())) as api:
+        response = api.options(
+            "/api/v1/speakers/alice",
+            headers={
+                "Origin": "http://localhost:5173",
+                "Access-Control-Request-Method": "DELETE",
+            },
+        )
+
+    assert response.status_code == 200
+    assert "DELETE" in response.headers["access-control-allow-methods"]
+
+
 def test_cors_origins_include_both_local_frontend_ports() -> None:
     assert Settings().allow_origins == (
         "http://127.0.0.1:5173",

@@ -123,7 +123,10 @@ def create_app(
         CORSMiddleware,
         allow_origins=settings.allow_origins,
         allow_credentials=True,
-        allow_methods=["GET", "POST"],
+        # Keep this list in sync with the public API rather than allowing every
+        # method. OPTIONS is included so credentialed browser preflights are
+        # explicitly permitted as well.
+        allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
         allow_headers=["Content-Type", "X-Request-ID", "X-Session-ID", "X-VoxGuard-API-Key"],
     )
     application.include_router(build_health_router(runtime, settings))

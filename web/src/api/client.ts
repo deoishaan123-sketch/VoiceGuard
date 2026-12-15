@@ -3,6 +3,13 @@ const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, ""
 function apiUrl(path: string): string {
   return `${API_BASE_URL}${path}`;
 }
+
+function apiFetch(path: string, init: RequestInit = {}): Promise<Response> {
+  return fetch(apiUrl(path), {
+    credentials: "include",
+    ...init,
+  });
+}
 export type AnalysisStatus = "SUFFICIENT_EVIDENCE" | "INSUFFICIENT_EVIDENCE" | "MODEL_UNAVAILABLE";
 export type RiskLevel = "LOW" | "SUSPICIOUS" | "HIGH" | "INSUFFICIENT_EVIDENCE";
 
@@ -153,9 +160,8 @@ async function readApiError(response: Response, fallback: string): Promise<ApiEr
 }
 
 export async function registerAccount(credentials: AuthCredentials): Promise<Account> {
-  const response = await fetch("/api/v1/auth/register", {
+  const response = await apiFetch("/api/v1/auth/register", {
     method: "POST",
-    credentials: "same-origin",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(credentials),
   });
@@ -166,9 +172,8 @@ export async function registerAccount(credentials: AuthCredentials): Promise<Acc
 }
 
 export async function loginAccount(credentials: AuthCredentials): Promise<Account> {
-  const response = await fetch("/api/v1/auth/login", {
+  const response = await apiFetch("/api/v1/auth/login", {
     method: "POST",
-    credentials: "same-origin",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(credentials),
   });
@@ -179,9 +184,7 @@ export async function loginAccount(credentials: AuthCredentials): Promise<Accoun
 }
 
 export async function getCurrentAccount(): Promise<Account> {
-  const response = await fetch("/api/v1/auth/me", {
-    credentials: "same-origin",
-  });
+  const response = await apiFetch("/api/v1/auth/me");
   if (!response.ok) {
     throw await readApiError(response, "You are not signed in.");
   }
@@ -189,9 +192,8 @@ export async function getCurrentAccount(): Promise<Account> {
 }
 
 export async function logoutAccount(): Promise<void> {
-  const response = await fetch("/api/v1/auth/logout", {
+  const response = await apiFetch("/api/v1/auth/logout", {
     method: "POST",
-    credentials: "same-origin",
   });
   if (!response.ok) {
     throw await readApiError(response, "We could not sign you out.");
@@ -199,9 +201,8 @@ export async function logoutAccount(): Promise<void> {
 }
 
 export async function requestPasswordReset(email: string): Promise<{ message: string }> {
-  const response = await fetch("/api/v1/auth/password-reset/request", {
+  const response = await apiFetch("/api/v1/auth/password-reset/request", {
     method: "POST",
-    credentials: "same-origin",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email }),
   });
@@ -212,9 +213,8 @@ export async function requestPasswordReset(email: string): Promise<{ message: st
 }
 
 export async function confirmPasswordReset(token: string, password: string): Promise<void> {
-  const response = await fetch("/api/v1/auth/password-reset/confirm", {
+  const response = await apiFetch("/api/v1/auth/password-reset/confirm", {
     method: "POST",
-    credentials: "same-origin",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ token, password }),
   });
@@ -224,9 +224,7 @@ export async function confirmPasswordReset(token: string, password: string): Pro
 }
 
 export async function getUsage(): Promise<UsageResponse> {
-  const response = await fetch("/api/v1/usage", {
-    credentials: "same-origin",
-  });
+  const response = await apiFetch("/api/v1/usage");
   if (!response.ok) {
     throw await readApiError(response, "Usage information is temporarily unavailable.");
   }
@@ -238,7 +236,7 @@ export async function getAnalysisHistory(
   pageSize: number,
 ): Promise<AnalysisHistoryListResponse> {
   const params = new URLSearchParams({ page: String(page), page_size: String(pageSize) });
-  const response = await fetch(`/api/v1/history?${params}`, { credentials: "same-origin" });
+  const response = await apiFetch(`/api/v1/history?${params}`);
   if (!response.ok) {
     throw await readApiError(response, "Your saved analysis history is temporarily unavailable.");
   }
@@ -246,9 +244,7 @@ export async function getAnalysisHistory(
 }
 
 export async function getAnalysisHistoryDetail(analysisId: string): Promise<AnalysisHistoryDetail> {
-  const response = await fetch(`/api/v1/history/${encodeURIComponent(analysisId)}`, {
-    credentials: "same-origin",
-  });
+  const response = await apiFetch(`/api/v1/history/${encodeURIComponent(analysisId)}`);
   if (!response.ok) {
     throw await readApiError(response, "This saved analysis could not be loaded.");
   }
@@ -259,7 +255,7 @@ export async function analyseAudio(file: File, signal?: AbortSignal): Promise<An
   const body = new FormData();
   body.append("file", file, file.name || "recording.webm");
 
-  const response = await fetch("/api/v1/analyze", { method: "POST", body, signal });
+  const response = await apiFetch("/api/v1/analyze", { method: "POST", body, signal });
   const payload = (await response.json().catch(() => null)) as AnalysisResponse | { detail?: string } | null;
   if (!response.ok) {
     throw new ApiError(
@@ -277,9 +273,8 @@ export async function enrollSpeaker(
   const body = new FormData();
   files.forEach((file) => body.append("files", file, file.name || "recording.webm"));
 
-  const response = await fetch(`/api/v1/speakers/${encodeURIComponent(speakerId)}/enroll`, {
+  const response = await apiFetch(`/api/v1/speakers/${encodeURIComponent(speakerId)}/enroll`, {
     method: "POST",
-    credentials: "same-origin",
     body,
   });
   if (!response.ok) {
@@ -295,9 +290,8 @@ export async function verifySpeaker(
   const body = new FormData();
   body.append("file", file, file.name || "recording.webm");
 
-  const response = await fetch(`/api/v1/speakers/${encodeURIComponent(speakerId)}/verify`, {
+  const response = await apiFetch(`/api/v1/speakers/${encodeURIComponent(speakerId)}/verify`, {
     method: "POST",
-    credentials: "same-origin",
     body,
   });
   if (!response.ok) {
@@ -307,9 +301,8 @@ export async function verifySpeaker(
 }
 
 export async function deleteSpeaker(speakerId: string): Promise<void> {
-  const response = await fetch(`/api/v1/speakers/${encodeURIComponent(speakerId)}`, {
+  const response = await apiFetch(`/api/v1/speakers/${encodeURIComponent(speakerId)}`, {
     method: "DELETE",
-    credentials: "same-origin",
   });
   if (!response.ok) {
     throw await readApiError(response, "VoiceGuard could not delete this voice profile.");
@@ -317,7 +310,7 @@ export async function deleteSpeaker(speakerId: string): Promise<void> {
 }
 
 export async function getHealth(): Promise<{ status: string; model_ready: boolean; model_manifest_version: string }> {
-  const response = await fetch("/api/v1/health");
+  const response = await apiFetch("/api/v1/health");
   if (!response.ok) throw new ApiError("The local analysis service is unavailable.", response.status);
   return response.json() as Promise<{ status: string; model_ready: boolean; model_manifest_version: string }>;
 }

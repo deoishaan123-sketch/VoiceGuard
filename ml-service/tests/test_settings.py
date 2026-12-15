@@ -23,6 +23,21 @@ def test_one_configured_https_origin_is_accepted(monkeypatch) -> None:
     )
 
 
+def test_production_frontend_origin_is_accepted(monkeypatch) -> None:
+    assert settings_from_environment(
+        monkeypatch,
+        "https://voice-guard-gilt.vercel.app",
+    ).allow_origins == ("https://voice-guard-gilt.vercel.app",)
+
+
+def test_cross_site_cookies_require_secure_transport() -> None:
+    settings = Settings(auth_cookie_samesite="none", auth_cookie_secure=True)
+    assert settings.auth_cookie_samesite == "none"
+
+    with pytest.raises(ValidationError, match="AUTH_COOKIE_SAMESITE"):
+        Settings(auth_cookie_samesite="none", auth_cookie_secure=False)
+
+
 def test_multiple_configured_origins_are_accepted(monkeypatch) -> None:
     assert settings_from_environment(
         monkeypatch,
