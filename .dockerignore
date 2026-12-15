@@ -22,3 +22,5 @@ tests/manifests/asvspoof2019-la.json
 # Generated experiment outputs
 experiments/
 review-diff.txt
+
+# Exclude AASIST Git history
