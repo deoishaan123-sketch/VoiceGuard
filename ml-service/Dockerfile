@@ -16,6 +16,12 @@ WORKDIR /app
 
 COPY models ./models
 
+RUN COMMIT=$(python -c "import json; print(next(a['git_commit'] for a in json.load(open('/app/models/MODEL_MANIFEST.json', encoding='utf-8-sig'))['artifacts'] if a['id'] == 'aasist_source'))") && \
+    git clone https://github.com/clovaai/aasist.git /tmp/aasist-source && \
+    git -C /tmp/aasist-source checkout --detach "$COMMIT" && \
+    rm -rf /app/models/aasist-source && \
+    mv /tmp/aasist-source /app/models/aasist-source
+
 COPY ml-service/pyproject.toml ./ml-service/pyproject.toml
 COPY ml-service/app ./ml-service/app
 COPY ml-service/config ./ml-service/config
